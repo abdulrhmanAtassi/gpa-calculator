@@ -19,7 +19,7 @@
         "ecr:BatchGetImage",
         "ecr:GetDownloadUrlForLayer"
       ],
-      "Resource": "arn:aws:ecr:us-east-1:058264468343:repository/gpa-calculator"
+      "Resource": "arn:aws:ecr:us-east-1:058264468343:repository/gpa"
     },
     {
       "Sid": "SendTheDeployCommand",

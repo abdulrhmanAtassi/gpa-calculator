@@ -19,15 +19,15 @@
         "ecr:BatchGetImage",
         "ecr:GetDownloadUrlForLayer"
       ],
-      "Resource": "arn:aws:ecr:REGION:ACCOUNT_ID:repository/gpa-calculator"
+      "Resource": "arn:aws:ecr:us-east-1:058264468343:repository/gpa-calculator"
     },
     {
       "Sid": "SendTheDeployCommand",
       "Effect": "Allow",
       "Action": "ssm:SendCommand",
       "Resource": [
-        "arn:aws:ec2:REGION:ACCOUNT_ID:instance/INSTANCE_ID",
-        "arn:aws:ssm:REGION::document/AWS-RunShellScript"
+        "arn:aws:ec2:us-east-1:058264468343:instance/i-0412b26c9c1105e71",
+        "arn:aws:ssm:us-east-1::document/AWS-RunShellScript"
       ]
     },
     {

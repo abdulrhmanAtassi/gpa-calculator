@@ -1,0 +1,19 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - pip install -r requirements.txt
+  pre_build:
+    commands:
+      - flake8 app.py web.py test_app.py
+      - pytest
+  build:
+    commands:
+      - TAG=$CODEBUILD_RESOLVED_SOURCE_VERSION
+      - aws ecr get-login-password |
+        docker login -u AWS --password-stdin ${REPO%%/*}
+      - docker build -t $REPO:$TAG .
+      - docker push $REPO:$TAG
+      - bash aws/deploy-ssm.sh $TAG

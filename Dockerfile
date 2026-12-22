@@ -17,4 +17,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
 
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "web:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "web:app"]

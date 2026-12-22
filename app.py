@@ -1,5 +1,5 @@
 """A small GPA calculator used to demonstrate a CI/CD pipeline."""
-
+import os
 GRADE_POINTS = {
     "A": 4.0,
     "A-": 3.7,
